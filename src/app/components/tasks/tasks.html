@@ -1,0 +1,25 @@
+<div class="user-section">
+  <div class="user-header">
+    <h2>👤 {{ currentUserName }}'s Tasks</h2>
+  </div>
+</div>
+
+<app-add-task (onAddTask)="addTask($event)" />
+
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+<div *ngIf="tasks.length === 0" class="empty-state">
+  <p class="empty-message">No tasks yet. Add one to get started! ✨</p>
+</div>
+
+<div class="tabs">
+  <button [class.active]="filter === 'all'" (click)="setFilter('all')" class="tab-button">All</button>
+  <button [class.active]="filter === 'todo'" (click)="setFilter('todo')" class="tab-button">To Do</button>
+  <button [class.active]="filter === 'in-progress'" (click)="setFilter('in-progress')" class="tab-button">In
+    Progress</button>
+  <button [class.active]="filter === 'done'" (click)="setFilter('done')" class="tab-button">Done</button>
+</div>
+
+<app-task-item *ngFor="let t of filteredTasks" [task]="t" (onDeleteTask)="deleteTask(t)"
+  (onToggleReminder)="toggleReminder(t)" (onUpdateStatus)="updateTaskStatus(t, $event)"
+  (onEditTask)="editTask($event)"></app-task-item>

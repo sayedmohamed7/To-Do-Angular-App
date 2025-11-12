@@ -1,0 +1,12 @@
+<div class="container">
+  <div class="login-form">
+    <h2>Login</h2>
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+    <input type="text" [(ngModel)]="username" (keyup.enter)="onLogin()" placeholder="Username" class="form-control" />
+    <small *ngIf="username && !isUsernameValid()" class="text-danger">Username must be at least 3 characters</small>
+    <input type="password" [(ngModel)]="password" (keyup.enter)="onLogin()" placeholder="Password"
+      class="form-control mt-2" />
+    <button class="btn btn-primary mt-2" (click)="onLogin()" [disabled]="!isFormValid()">Login</button>
+    <p class="mt-3">Don't have an account? <a routerLink="/register">Register here</a></p>
+  </div>
+</div>

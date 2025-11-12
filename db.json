@@ -1,0 +1,86 @@
+{
+  "users": [
+    {
+      "id": "3f22",
+      "name": "Ahmed",
+      "username": "asd",
+      "password": "asd"
+    },
+    {
+      "id": "2cf4",
+      "name": "Dahab",
+      "username": "dahab",
+      "password": "dahab"
+    },
+    {
+      "id": "3f3b",
+      "name": "Mohamed",
+      "username": "dsa",
+      "password": "dsa"
+    },
+    {
+      "id": "e0b1",
+      "name": "Noha",
+      "username": "noha",
+      "password": "noha"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "1",
+      "text": "Appointment with me",
+      "day": "May 5th at 1:00am",
+      "reminder": false,
+      "status": "in-progress",
+      "userId": "3f22"
+    },
+    {
+      "id": "2",
+      "text": "Meeting at School",
+      "day": "May 6th at 1:30pm",
+      "reminder": false,
+      "status": "todo",
+      "userId": "3f22"
+    },
+    {
+      "id": "3",
+      "text": "Complete project report",
+      "day": "May 7th at 3:00pm",
+      "reminder": false,
+      "status": "done",
+      "userId": "3f22"
+    },
+    {
+      "id": "7969",
+      "text": "Watching the match",
+      "day": "saturday 5:30pm",
+      "status": "done",
+      "userId": "2cf4",
+      "reminder": true
+    },
+    {
+      "id": "7970",
+      "text": "Buy groceries",
+      "day": "Tomorrow at 10:00am",
+      "status": "todo",
+      "userId": "2cf4",
+      "reminder": false
+    },
+    {
+      "id": "87f7",
+      "text": "gsfdgfjkl",
+      "day": "fksdjfklsdjf",
+      "reminder": true,
+      "status": "todo",
+      "userId": "3f3b"
+    },
+    {
+      "id": "0e3c",
+      "text": "asd",
+      "day": "asd",
+      "status": "done",
+      "userId": "e0b1",
+      "reminder": false
+    }
+  ]
+}

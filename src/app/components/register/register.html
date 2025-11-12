@@ -1,0 +1,21 @@
+<div class="container">
+  <div class="register-form">
+    <h2>Register</h2>
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+    <input type="text" [(ngModel)]="name" (keyup.enter)="onRegister()" placeholder="Full Name" class="form-control" />
+    <small *ngIf="name && !isNameValid()" class="text-danger">Name must be at least 2 characters</small>
+    <input type="text" [(ngModel)]="username" (change)="checkUsernameAvailability()" (keyup.enter)="onRegister()"
+      placeholder="Username" class="form-control mt-2" />
+    <small *ngIf="username && !isUsernameValid()" class="text-danger">Username must be at least 3 characters</small>
+    <small *ngIf="username && isUsernameValid() && usernameExists" class="text-danger">This username already
+      exists</small>
+    <input type="password" [(ngModel)]="password" (keyup.enter)="onRegister()" placeholder="Password"
+      class="form-control mt-2" />
+    <small *ngIf="password && !isPasswordValid()" class="text-danger">Password must be at least 3 characters</small>
+    <input type="password" [(ngModel)]="confirmPassword" (keyup.enter)="onRegister()" placeholder="Confirm Password"
+      class="form-control mt-2" />
+    <small *ngIf="confirmPassword && !isPasswordMatching()" class="text-danger">Passwords do not match</small>
+    <button class="btn btn-success mt-2" (click)="onRegister()" [disabled]="!isFormValid()">Register</button>
+    <p class="mt-3">Already have an account? <a routerLink="/login">Login here</a></p>
+  </div>
+</div>

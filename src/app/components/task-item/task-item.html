@@ -1,0 +1,31 @@
+<div
+  [ngClass]="{'reminder': task.reminder, 'task': true, 'status-todo': task.status === 'todo' || !task.status, 'status-in-progress': task.status === 'in-progress', 'status-done': task.status === 'done'}"
+  (dblclick)="onToggle(task)">
+  <div *ngIf="!isEditing">
+    <div class="task-header">
+      <div class="task-title-section">
+        <h3>{{task.text}}</h3>
+        <span *ngIf="task.reminder" class="reminder-badge" title="Reminder set">🔔</span>
+      </div>
+      <fa-icon (click)="onDelete(task)" [ngStyle]="{color: 'red', cursor: 'pointer', fontSize: '18px'}" [icon]="faTimes"
+        class="delete-icon" title="Delete task"></fa-icon>
+    </div>
+    <p>{{task.day}}</p>
+    <p class="task-status">Status: {{task.status || 'todo'}}</p>
+    <button (click)="startEdit()" class="edit-btn">Edit</button>
+    <div class="status-buttons">
+      <button [class.active]="task.status === 'todo'" (click)="updateStatus('todo')" class="status-btn">To Do</button>
+      <button [class.active]="task.status === 'in-progress'" (click)="updateStatus('in-progress')" class="status-btn">In
+        Progress</button>
+      <button [class.active]="task.status === 'done'" (click)="updateStatus('done')" class="status-btn">Done</button>
+    </div>
+  </div>
+  <div *ngIf="isEditing" class="edit-form">
+    <input type="text" [(ngModel)]="editText" placeholder="Task text" class="edit-input" />
+    <input type="text" [(ngModel)]="editDay" placeholder="Task day/time" class="edit-input mt-2" />
+    <div class="edit-buttons">
+      <button (click)="saveEdit()" class="btn-save">Save</button>
+      <button (click)="cancelEdit()" class="btn-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
